@@ -163,6 +163,22 @@
       animation: spinSlow 9s linear infinite;
     }
 
+    /* Staggered Cover Entrance Animation */
+    @keyframes coverFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .cover-anim-1 { animation: coverFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+    .cover-anim-2 { animation: coverFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+    .cover-anim-3 { animation: coverFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+
     /* Scroll Reveal Utility */
     .reveal {
       opacity: 0;
@@ -614,61 +630,54 @@
       </g>
     </svg>
 
-    <!-- TOP TYPOGRAPHY SECTION -->
-    <div class="relative z-20 pt-6 sm:pt-8 px-6 text-center select-none shrink-0">
-      <p class="font-geometric text-[#5E0F1D] text-[17px] sm:text-[20px] font-normal tracking-[0.12em] uppercase leading-tight">
-        WELCOME TO
+    <!-- TOP TYPOGRAPHY SECTION (Lebih Proporsional & Mengalir) -->
+    <div class="cover-anim-1 relative z-20 pt-5 sm:pt-7 px-6 text-center select-none shrink-0">
+      <p class="font-geometric text-[#7D2434] text-[11.5px] sm:text-[13px] font-medium tracking-[0.28em] uppercase">
+        THE WEDDING OF
       </p>
 
-      <h1 class="font-geometric text-[#450A14] text-[31px] sm:text-[37px] font-medium tracking-[0.06em] uppercase leading-tight mt-0.5">
-        THE WEDDING
+      <h1 class="font-script text-[#5E0F1D] text-[46px] sm:text-[52px] leading-[1.1] mt-1 tracking-wide drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+        Halijah &amp; Hendrik
       </h1>
 
-      <!-- REAL-TIME COUNTDOWN TIMER -->
-      <div class="mt-2 sm:mt-2.5 flex justify-center items-center text-[#5E0F1D]">
-        <div class="inline-flex items-center justify-center gap-2 sm:gap-3 text-center">
-          <div class="flex flex-col items-center min-w-[42px]">
-            <span id="cd-days" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">102</span>
-            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#7D2434]">HARI</span>
-          </div>
-          <span class="font-serifnum font-semibold text-[22px] sm:text-[25px] leading-none -mt-3">:</span>
+      <p class="font-geometric text-[#5E0F1D] text-[13.5px] sm:text-[15px] font-medium tracking-[0.08em] mt-0.5">
+        Minggu, 28 Maret 2027
+      </p>
 
-          <div class="flex flex-col items-center min-w-[36px]">
-            <span id="cd-hours" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">00</span>
-            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#7D2434]">JAM</span>
+      <!-- SLIM COUNTDOWN PILL -->
+      <div class="mt-2.5 flex justify-center">
+        <div class="inline-flex items-center justify-center gap-2.5 sm:gap-3 px-4 py-1.5 rounded-full bg-[#FAF3E8]/75 backdrop-blur-sm border border-[#6E1423]/20 text-[#5E0F1D] shadow-sm">
+          <div class="flex flex-col items-center min-w-[32px]">
+            <span id="cd-days" class="font-serifnum countdown-digits font-bold text-[18px] sm:text-[20px] leading-none">102</span>
+            <span class="font-geometric text-[7.5px] tracking-[0.14em] uppercase mt-0.5 text-[#7D2434]">Hari</span>
           </div>
-          <span class="font-serifnum font-semibold text-[22px] sm:text-[25px] leading-none -mt-3">:</span>
-
-          <div class="flex flex-col items-center min-w-[36px]">
-            <span id="cd-minutes" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">00</span>
-            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#7D2434]">MNT</span>
+          <span class="font-serifnum font-semibold text-base leading-none -mt-2 opacity-60">:</span>
+          <div class="flex flex-col items-center min-w-[28px]">
+            <span id="cd-hours" class="font-serifnum countdown-digits font-bold text-[18px] sm:text-[20px] leading-none">00</span>
+            <span class="font-geometric text-[7.5px] tracking-[0.14em] uppercase mt-0.5 text-[#7D2434]">Jam</span>
           </div>
-          <span class="font-serifnum font-semibold text-[22px] sm:text-[25px] leading-none -mt-3">:</span>
-
-          <div class="flex flex-col items-center min-w-[36px]">
-            <span id="cd-seconds" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">00</span>
-            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#7D2434]">DTK</span>
+          <span class="font-serifnum font-semibold text-base leading-none -mt-2 opacity-60">:</span>
+          <div class="flex flex-col items-center min-w-[28px]">
+            <span id="cd-minutes" class="font-serifnum countdown-digits font-bold text-[18px] sm:text-[20px] leading-none">00</span>
+            <span class="font-geometric text-[7.5px] tracking-[0.14em] uppercase mt-0.5 text-[#7D2434]">Mnt</span>
+          </div>
+          <span class="font-serifnum font-semibold text-base leading-none -mt-2 opacity-60">:</span>
+          <div class="flex flex-col items-center min-w-[28px]">
+            <span id="cd-seconds" class="font-serifnum countdown-digits font-bold text-[18px] sm:text-[20px] leading-none">00</span>
+            <span class="font-geometric text-[7.5px] tracking-[0.14em] uppercase mt-0.5 text-[#7D2434]">Dtk</span>
           </div>
         </div>
       </div>
 
-      <p id="cover-countdown-status" class="hidden mt-2 text-[11px] font-semibold tracking-wide text-maroon-700 bg-maroon-50/90 border border-maroon-200 rounded-full px-3.5 py-1 inline-block">
+      <p id="cover-countdown-status" class="hidden mt-2 text-[10.5px] font-semibold tracking-wide text-maroon-700 bg-maroon-50/90 border border-maroon-200 rounded-full px-3.5 py-0.5 inline-block">
         Alhamdulillah, Acara Sedang / Telah Berlangsung
       </p>
-
-      <h2 class="font-script text-[#6E1423] text-[40px] sm:text-[46px] leading-[1.08] mt-2 sm:mt-2.5 tracking-wide">
-        Halijah &amp; Hendrik
-      </h2>
-
-      <p class="font-geometric text-[#5E0F1D] text-[16.5px] sm:text-[19px] font-normal tracking-[0.02em] mt-0.5">
-        Minggu, 28 Maret 2027
-      </p>
     </div>
+    
+    <!-- CENTER ILLUSTRATION (Otomatis Menyesuaikan Sisa Ruang Layar) -->
+    <div class="cover-anim-2 relative z-20 flex-1 min-h-0 w-full flex items-end justify-center overflow-hidden px-2">
 
-    <!-- CENTER & BOTTOM ILLUSTRATION: MUSLIM COUPLE + MAROON & CREAM BOUQUET + ENVELOPE + BUTTON -->
-    <div class="relative z-20 flex-1 flex flex-col justify-end items-center w-full min-h-0">
-
-      <svg class="w-full max-w-[430px] h-full max-h-[63dvh] mx-auto select-none pointer-events-none" viewBox="0 0 440 560" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <svg class="w-auto h-full max-h-[56dvh] max-w-full mx-auto select-none pointer-events-none" viewBox="0 0 440 560" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#E99695" stop-opacity="0.62" />
@@ -1068,55 +1077,54 @@
         </g>
       </svg>
 
-      <!-- ENVELOPE ICON + GUEST NAME BADGE (OPTIONAL VIA ?to=) + PILL BUTTON OVERLAY -->
-      <div class="absolute bottom-[2.8dvh] sm:bottom-[3.6dvh] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center w-full px-6">
-        <!-- Muncul otomatis apabila URL memiliki parameter ?to=Nama+Tamu -->
-        <div id="guest-invite-box" class="hidden mb-2 px-4 py-1.5 rounded-2xl bg-[#FAF3E8]/95 backdrop-blur-sm border border-[#6E1423]/40 shadow-sm text-center max-w-[290px]">
-          <p class="text-[10px] uppercase tracking-[0.14em] text-[#7D2434]">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-          <p id="guest-invite-name" class="font-semibold text-[13px] text-[#450A14] truncate mt-0.5"></p>
-        </div>
+      </div>
 
-        <div id="cover-envelope-trigger" class="mb-2.5 drop-shadow-sm env-float-wrap cursor-pointer" title="Klik untuk membuka undangan">
-          <svg width="54" height="54" viewBox="0 0 56 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- BOTTOM DOCK: NAMA TAMU + AMPLOP MINI + TOMBOL (Anti-Bertumpuk) -->
+    <div class="cover-anim-3 relative z-30 shrink-0 -mt-8 pt-5 pb-5 sm:pb-6 px-6 w-full flex flex-col items-center bg-gradient-to-t from-[#EAD7BE] via-[#F2E3CE]/95 to-transparent">
+
+      <!-- Kartu Nama Tamu (Otomatis menyesuaikan 1-2 baris, tidak terpotong) -->
+      <div id="guest-invite-box" class="hidden mb-2.5 px-5 py-2.5 rounded-2xl bg-[#FAF3E8]/95 backdrop-blur-md border border-[#6E1423]/30 shadow-[0_6px_20px_rgba(94,15,29,0.10)] text-center w-full max-w-[310px]">
+        <p class="text-[9.5px] uppercase tracking-[0.16em] text-[#7D2434] font-medium">
+          Kepada Yth. Bapak/Ibu/Saudara/i
+        </p>
+        <p id="guest-invite-name" class="font-serifnum font-bold text-[16px] sm:text-[17px] text-[#450A14] leading-snug line-clamp-2 break-words mt-0.5"></p>
+      </div>
+
+      <!-- Baris Tombol Buka Undangan dengan Ikon Amplop Animasi Terintegrasi -->
+      <div class="flex items-center justify-center gap-2.5">
+        <div id="cover-envelope-trigger" class="w-10 h-10 rounded-full bg-[#FAF3E8] border border-[#6E1423]/40 shadow-sm flex items-center justify-center env-float-wrap cursor-pointer shrink-0" title="Klik untuk membuka undangan">
+          <svg width="24" height="24" viewBox="0 0 56 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <clipPath id="envInnerClip">
                 <rect x="4" y="2" width="48" height="51" />
               </clipPath>
             </defs>
-
             <rect x="4" y="23" width="48" height="30" fill="#5E0F1D" fill-opacity="0.18" />
-
             <g clip-path="url(#envInnerClip)">
               <g class="env-letter-anim">
-                <rect x="11" y="15" width="34" height="26" rx="2" fill="#FAF3E8" stroke="#5E0F1D" stroke-width="1.35" />
+                <rect x="11" y="15" width="34" height="26" rx="2" fill="#FAF3E8" stroke="#5E0F1D" stroke-width="1.6" />
                 <path d="M28 22.8 C28 22.8 25 20.8 25 19.3 C25 18.4 25.7 17.8 26.6 17.8 C27.2 17.8 27.7 18.1 28 18.6 C28.3 18.1 28.8 17.8 29.4 17.8 C30.3 17.8 31 18.4 31 19.3 C31 20.8 28 22.8 28 22.8 Z" fill="#801B2B" />
-                <line x1="18" y1="26.5" x2="38" y2="26.5" stroke="#5E0F1D" stroke-width="1.35" stroke-linecap="round" />
-                <line x1="21" y1="30" x2="35" y2="30" stroke="#5E0F1D" stroke-width="1.1" stroke-linecap="round" opacity="0.65" />
               </g>
             </g>
-
-            <path d="M4 23 L28 40.5 L52 23 L52 53 L4 53 Z" fill="#FAF3E8" fill-opacity="0.82" />
-            <rect x="4" y="23" width="48" height="30" stroke="#5E0F1D" stroke-width="1.7" stroke-linejoin="round" />
-            <path d="M4 23 L28 40.5 L52 23" stroke="#5E0F1D" stroke-width="1.6" stroke-linejoin="round" />
-            <path d="M4 53 L23.5 37.2" stroke="#5E0F1D" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M52 53 L32.5 37.2" stroke="#5E0F1D" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M23.5 37.2 L25.5 34.5 H30.5 L32.5 37.2" stroke="#5E0F1D" stroke-width="1.4" stroke-linejoin="round" />
-
-            <path class="env-flap-anim" d="M4 23 L25.2 5.2 C26.8 3.9 29.2 3.9 30.8 5.2 L52 23 Z" fill="#6E1423" stroke="#5E0F1D" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M4 23 L28 40.5 L52 23 L52 53 L4 53 Z" fill="#FAF3E8" fill-opacity="0.88" />
+            <rect x="4" y="23" width="48" height="30" stroke="#5E0F1D" stroke-width="2" stroke-linejoin="round" />
+            <path d="M4 23 L28 40.5 L52 23" stroke="#5E0F1D" stroke-width="1.8" stroke-linejoin="round" />
+            <path class="env-flap-anim" d="M4 23 L25.2 5.2 C26.8 3.9 29.2 3.9 30.8 5.2 L52 23 Z" fill="#6E1423" stroke="#5E0F1D" stroke-width="1.8" stroke-linejoin="round" />
           </svg>
         </div>
 
         <button
           id="btn-open-invitation"
           type="button"
-          class="animate-btn-pulse bg-[#FAF3E8] hover:bg-[#F2E6D5] active:scale-95 transition-all duration-200 text-[#5E0F1D] font-sansclean font-bold text-[15px] sm:text-[16px] tracking-[0.01em] px-11 py-2.5 min-w-[205px] rounded-full border-[1.5px] border-[#6E1423] shadow-[0_6px_18px_rgba(94,15,29,0.22)] cursor-pointer"
+          class="bg-[#6E1423] hover:bg-[#5E0F1D] active:scale-95 transition-all duration-200 text-[#FAF3E8] font-sansclean font-semibold text-[13.5px] sm:text-[14px] tracking-[0.04em] px-7 py-2.5 rounded-full border border-[#450A14] shadow-[0_6px_18px_rgba(94,15,29,0.28)] inline-flex items-center gap-2 cursor-pointer"
         >
-          Buka Undangan
+          <i class="fa-regular fa-envelope-open text-xs text-[#F2D3A8]"></i>
+          <span>Buka Undangan</span>
         </button>
       </div>
     </div>
   </div>
-
+  
   <!-- ========================================================= -->
   <!-- 2. HALAMAN ISI UNDANGAN LENGKAP (MARUN & KREM)            -->
   <!-- ========================================================= -->
