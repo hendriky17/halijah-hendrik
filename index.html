@@ -1079,7 +1079,7 @@
 
       </div>
 
-    <!-- BOTTOM DOCK: NAMA TAMU + AMPLOP MINI + TOMBOL (Anti-Bertumpuk) -->
+    <!-- BOTTOM DOCK: NAMA TAMU + TOMBOL DENGAN ANIMASI AMPLOP TERINTEGRASI -->
     <div class="cover-anim-3 relative z-30 shrink-0 -mt-8 pt-5 pb-5 sm:pb-6 px-6 w-full flex flex-col items-center bg-gradient-to-t from-[#EAD7BE] via-[#F2E3CE]/95 to-transparent">
 
       <!-- Kartu Nama Tamu (Otomatis menyesuaikan 1-2 baris, tidak terpotong) -->
@@ -1090,38 +1090,42 @@
         <p id="guest-invite-name" class="font-serifnum font-bold text-[16px] sm:text-[17px] text-[#450A14] leading-snug line-clamp-2 break-words mt-0.5"></p>
       </div>
 
-      <!-- Baris Tombol Buka Undangan dengan Ikon Amplop Animasi Terintegrasi -->
-      <div class="flex items-center justify-center gap-2.5">
-        <div id="cover-envelope-trigger" class="w-10 h-10 rounded-full bg-[#FAF3E8] border border-[#6E1423]/40 shadow-sm flex items-center justify-center env-float-wrap cursor-pointer shrink-0" title="Klik untuk membuka undangan">
-          <svg width="24" height="24" viewBox="0 0 56 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <clipPath id="envInnerClip">
-                <rect x="4" y="2" width="48" height="51" />
-              </clipPath>
-            </defs>
-            <rect x="4" y="23" width="48" height="30" fill="#5E0F1D" fill-opacity="0.18" />
-            <g clip-path="url(#envInnerClip)">
-              <g class="env-letter-anim">
-                <rect x="11" y="15" width="34" height="26" rx="2" fill="#FAF3E8" stroke="#5E0F1D" stroke-width="1.6" />
-                <path d="M28 22.8 C28 22.8 25 20.8 25 19.3 C25 18.4 25.7 17.8 26.6 17.8 C27.2 17.8 27.7 18.1 28 18.6 C28.3 18.1 28.8 17.8 29.4 17.8 C30.3 17.8 31 18.4 31 19.3 C31 20.8 28 22.8 28 22.8 Z" fill="#801B2B" />
-              </g>
-            </g>
-            <path d="M4 23 L28 40.5 L52 23 L52 53 L4 53 Z" fill="#FAF3E8" fill-opacity="0.88" />
-            <rect x="4" y="23" width="48" height="30" stroke="#5E0F1D" stroke-width="2" stroke-linejoin="round" />
-            <path d="M4 23 L28 40.5 L52 23" stroke="#5E0F1D" stroke-width="1.8" stroke-linejoin="round" />
-            <path class="env-flap-anim" d="M4 23 L25.2 5.2 C26.8 3.9 29.2 3.9 30.8 5.2 L52 23 Z" fill="#6E1423" stroke="#5E0F1D" stroke-width="1.8" stroke-linejoin="round" />
-          </svg>
-        </div>
+      <!-- Tombol Buka Undangan dengan Animasi Amplop Buka-Tutup di Dalamnya -->
+      <button
+        id="btn-open-invitation"
+        type="button"
+        class="bg-[#6E1423] hover:bg-[#5E0F1D] active:scale-95 transition-all duration-200 text-[#FAF3E8] font-sansclean font-semibold text-[13.5px] sm:text-[14.5px] tracking-[0.04em] pl-5 pr-6 py-2.5 rounded-full border border-[#450A14] shadow-[0_6px_18px_rgba(94,15,29,0.28)] inline-flex items-center justify-center gap-2.5 cursor-pointer"
+      >
+        <svg width="24" height="25" viewBox="0 0 56 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 -mt-0.5">
+          <defs>
+            <clipPath id="envInnerClip">
+              <rect x="4" y="2" width="48" height="51" />
+            </clipPath>
+          </defs>
 
-        <button
-          id="btn-open-invitation"
-          type="button"
-          class="bg-[#6E1423] hover:bg-[#5E0F1D] active:scale-95 transition-all duration-200 text-[#FAF3E8] font-sansclean font-semibold text-[13.5px] sm:text-[14px] tracking-[0.04em] px-7 py-2.5 rounded-full border border-[#450A14] shadow-[0_6px_18px_rgba(94,15,29,0.28)] inline-flex items-center gap-2 cursor-pointer"
-        >
-          <i class="fa-regular fa-envelope-open text-xs text-[#F2D3A8]"></i>
-          <span>Buka Undangan</span>
-        </button>
-      </div>
+          <!-- Bagian Dalam Amplop -->
+          <rect x="4" y="23" width="48" height="30" rx="2" fill="#3B0810" />
+
+          <!-- Tutup Amplop Buka-Tutup (Krem Champagne agar Kontras di Tombol Marun) -->
+          <path class="env-flap-anim" d="M4 23 L25.2 5.2 C26.8 3.9 29.2 3.9 30.8 5.2 L52 23 Z" fill="#E6C9A8" stroke="#450A14" stroke-width="1.8" stroke-linejoin="round" />
+
+          <!-- Kertas Surat & Hati yang Keluar-Masuk -->
+          <g clip-path="url(#envInnerClip)">
+            <g class="env-letter-anim">
+              <rect x="11" y="15" width="34" height="26" rx="2" fill="#FFFDF9" stroke="#5E0F1D" stroke-width="1.6" />
+              <path d="M28 23.2 C28 23.2 24.6 21 24.6 19.3 C24.6 18.3 25.4 17.6 26.4 17.6 C27.1 17.6 27.6 18 28 18.5 C28.4 18 28.9 17.6 29.6 17.6 C30.6 17.6 31.4 18.3 31.4 19.3 C31.4 21 28 23.2 28 23.2 Z" fill="#9A2E40" />
+              <line x1="18" y1="27" x2="38" y2="27" stroke="#801B2B" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- Kantong Depan Amplop -->
+          <path d="M4 23 L28 40.5 L52 23 L52 53 L4 53 Z" fill="#FAF3E8" />
+          <rect x="4" y="23" width="48" height="30" rx="2" stroke="#450A14" stroke-width="1.9" stroke-linejoin="round" />
+          <path d="M4 23 L28 40.5 L52 23" stroke="#5E0F1D" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M4 53 L23.5 37.2 M52 53 L32.5 37.2" stroke="#5E0F1D" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span>Buka Undangan</span>
+      </button>
     </div>
   </div>
   
