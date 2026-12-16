@@ -2459,8 +2459,8 @@
       assignMorph('#sec-acara .bg-gradient-to-b', 'card-zoom', 0, 50);
       assignMorph('#sec-acara .w-12.h-12', 'badge-pop', 0, 110);
       assignMorph('#sec-acara .grid-cols-4 > div', 'tile-flip', 75);
-      assignMorph('#btn-google-calendar, #sec-acara .overflow-hidden.border', 'card-zoom', 85);
-
+      assignMorph('#btn-google-calendar, #sec-acara .rounded-2xl.overflow-hidden', 'card-zoom', 85);
+      
       // Seksi D: Reservasi, 3 Kotak Statistik 3D, & Form
       assignMorph('#sec-rsvp h3.font-script', 'title-expand');
       assignMorph('#sec-rsvp .grid-cols-3 > div', 'tile-flip', 85);
@@ -2687,15 +2687,16 @@
 
       if (navReopenCover) {
         navReopenCover.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          window.scrollTo({ top: 0, behavior: 'instant' });
           if (bottomNavbar) bottomNavbar.classList.add('hidden');
+          if (btnAudioToggle) btnAudioToggle.classList.add('hidden');
           if (scrollProgressBar) scrollProgressBar.classList.add('hidden');
           if (coverOverlay) coverOverlay.classList.remove('opened');
           document.body.classList.add('locked');
           requestMorphTick();
         });
       }
-
+      
       /* ----------------------------------------------------------
          E. GOOGLE MAPS COPY HELPER
       ---------------------------------------------------------- */
