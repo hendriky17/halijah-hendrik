@@ -32,7 +32,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -42,8 +42,6 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#FAF3E8',
-            cream: '#F2E6D5',
             maroon: {
               50: '#FAF0F1',
               100: '#F2DCE0',
@@ -52,11 +50,8 @@
               500: '#9A2E40',
               600: '#801B2B',
               700: '#5E0F1D',
-              800: '#450A14',
-              900: '#2E060D',
-            },
-            champagne: '#DECDB7',
-            ink: '#3A1118'
+              800: '#450A14'
+            }
           },
           fontFamily: {
             geometric: ['Jost', 'Montserrat', 'sans-serif'],
@@ -160,11 +155,6 @@
       50% { transform: rotate(0.9deg) translateY(-3px); }
     }
 
-    @keyframes pulseGentle {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
-
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -172,10 +162,6 @@
 
     .animate-sway {
       animation: swaySlow 6s ease-in-out infinite;
-    }
-
-    .animate-btn-pulse {
-      animation: pulseGentle 2.8s ease-in-out infinite;
     }
 
     .spin-disc {
@@ -407,12 +393,6 @@
         border-color 0.55s ease !important;
     }
 
-    /* Kompatibilitas kelas reveal lama */
-    .reveal {
-      opacity: 1;
-      transform: none;
-    }
-
     /* Custom Scrollbar for Guestbook */
     .guestbook-scroll::-webkit-scrollbar {
       width: 5px;
@@ -518,19 +498,6 @@
         transform: translateY(12px);
         opacity: 0.15;
       }
-    }
-
-    @keyframes envGentleFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-3.5px);
-      }
-    }
-
-    .env-float-wrap {
-      animation: envGentleFloat 3.6s ease-in-out infinite;
     }
 
     .env-flap-anim {
@@ -677,8 +644,6 @@
         display: none !important;
       }
       .spin-disc,
-      .animate-btn-pulse,
-      .env-float-wrap,
       .env-flap-anim,
       .env-letter-anim,
       .lotv-sway-left,
@@ -1358,6 +1323,15 @@
   <!-- ========================================================= -->
   <main id="main-invitation" class="invitation-frame watercolor-paper pb-28 sm:border-x sm:border-[#DECBB4]/75">
 
+    <!-- Indikator Progress Baca & Latar Rona Cat Air Morph -->
+    <div id="scroll-progress-bar" class="hidden" aria-hidden="true">
+      <div id="scroll-progress-fill"></div>
+    </div>
+    <div id="morph-bg-aura" aria-hidden="true">
+      <div class="morph-aura-orb morph-aura-maroon"></div>
+      <div class="morph-aura-orb morph-aura-gold"></div>
+    </div>
+
     <!-- MASTER REUSABLE SVG DEFINITIONS FOR BLOOMING MAROON & CREAM FLORALS -->
     <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" class="pointer-events-none" aria-hidden="true">
       <defs>
@@ -1441,11 +1415,7 @@
     </div>
 
     <!-- Pemutar Musik Latar Full MP3 -->
-    <audio id="bg-music" preload="auto" loop>
-      <source src="./lagu.mp3" type="audio/mpeg" />
-      <source src="./Lagu.mp3" type="audio/mpeg" />
-      <source src="./lagu.MP3" type="audio/mpeg" />
-    </audio>
+    <audio id="bg-music" src="./lagu.mp3" preload="auto" loop></audio>
 
     <!-- Floating Audio Toggle Button -->
     <button
@@ -1485,7 +1455,7 @@
     <!-- BAGIAN A: AYAT SUCI AL-QUR'AN & HADITS NABI PERNIKAHAN    -->
     <!-- ========================================================= -->
     <section id="sec-dalil" class="px-5 pt-10 pb-8">
-      <div class="reveal section-card bg-[#FCF7EF]/92 backdrop-blur-sm border border-[#E4D2BE] rounded-3xl p-6 shadow-[0_8px_30px_rgba(94,15,29,0.08)] text-center relative overflow-hidden">
+      <div class="section-card bg-[#FCF7EF]/92 backdrop-blur-sm border border-[#E4D2BE] rounded-3xl p-6 shadow-[0_8px_30px_rgba(94,15,29,0.08)] text-center relative overflow-hidden">
         <div class="flex items-center justify-center gap-1 mb-2" aria-hidden="true">
           <svg class="lotv-sway-left w-14 h-16 -mr-2" viewBox="0 0 95 100">
             <use href="#lotv-sprig-art" />
@@ -1547,7 +1517,7 @@
     <!-- BAGIAN B: PROFIL KEDUA MEMPELAI                           -->
     <!-- ========================================================= -->
     <section id="sec-mempelai" class="px-5 py-6">
-      <div class="reveal section-card bg-[#FCF7EF]/94 border border-[#E4D2BE] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(94,15,29,0.08)] text-center relative overflow-hidden">
+      <div class="section-card bg-[#FCF7EF]/94 border border-[#E4D2BE] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(94,15,29,0.08)] text-center relative overflow-hidden">
         <svg class="lotv-sway-left absolute -top-1 -left-2 w-14 h-16 opacity-65 pointer-events-none" viewBox="0 0 95 100" aria-hidden="true">
           <use href="#lotv-sprig-art" />
         </svg>
@@ -1705,7 +1675,7 @@
     <!-- BAGIAN C: RANGKAIAN ACARA & LOKASI GOOGLE MAPS            -->
     <!-- ========================================================= -->
     <section id="sec-acara" class="px-5 py-6">
-      <div class="reveal section-card bg-[#FCF7EF]/94 border border-[#E4D2BE] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(94,15,29,0.08)] text-center relative overflow-hidden">
+      <div class="section-card bg-[#FCF7EF]/94 border border-[#E4D2BE] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(94,15,29,0.08)] text-center relative overflow-hidden">
         <div class="flex justify-center mb-1" aria-hidden="true">
           <svg class="lotv-sway-left w-12 h-14" viewBox="0 0 95 100">
             <use href="#lotv-sprig-art" />
@@ -1842,7 +1812,7 @@
     <!-- BAGIAN D: RESERVASI KEHADIRAN (RSVP) & UCAPAN / DO'A TAMU  -->
     <!-- ========================================================= -->
     <section id="sec-rsvp" class="px-5 py-6">
-      <div class="reveal section-card bg-[#FCF7EF]/94 border border-[#E4D2BE] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(94,15,29,0.08)] relative overflow-hidden">
+      <div class="section-card bg-[#FCF7EF]/94 border border-[#E4D2BE] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(94,15,29,0.08)] relative overflow-hidden">
         <div class="text-center">
           <div class="flex justify-center mb-1" aria-hidden="true">
             <svg class="lotv-sway-left w-12 h-14" viewBox="0 0 95 100">
@@ -2015,7 +1985,7 @@
     <!-- BAGIAN E: PENUTUP                                         -->
     <!-- ========================================================= -->
     <footer class="px-6 pt-8 pb-10 text-center">
-      <div class="reveal bg-gradient-to-b from-[#FCF7EF]/95 to-[#F2E6D5]/95 border border-[#E4D2BE] rounded-3xl p-6 shadow-sm">
+      <div class="bg-gradient-to-b from-[#FCF7EF]/95 to-[#F2E6D5]/95 border border-[#E4D2BE] rounded-3xl p-6 shadow-sm">
         <p class="text-[12.5px] text-[#5D333B] leading-relaxed">
           Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do'a restu kepada kedua mempelai. Atas kehadiran dan do'a restunya kami ucapkan terima kasih.
         </p>
@@ -2125,6 +2095,12 @@
   <!-- ========================================================= -->
   <script>
     (function () {
+      // Pastikan posisi scroll selalu mulai dari paling atas saat halaman dimuat/refresh
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+
       /* ----------------------------------------------------------
          0. DETEKSI NAMA TAMU DARI PARAMETER URL (?to=Nama+Tamu)
       ---------------------------------------------------------- */
@@ -2156,28 +2132,19 @@
       /* ----------------------------------------------------------
          1. GENERATOR ANIMASI BUNGA BERTABURAN (MARUN & KREM)
       ---------------------------------------------------------- */
-      function initFallingFlowers() {
+      (function initFallingFlowers() {
         const layer = document.getElementById('falling-flowers-layer');
         if (!layer) return;
 
-        const petalColors = [
-          '#801B2B', // Merah Marun
-          '#9A2E40', // Marun Terang
-          '#C46A7A', // Dusty Rose
-          '#F2DEC5', // Krem Hangat
-          '#FAF0E2'  // Krem Lembut
-        ];
-
+        const petalColors = ['#801B2B', '#9A2E40', '#C46A7A', '#F2DEC5', '#FAF0E2'];
         const flowerShapes = [
-          // Kelopak mawar melengkung
           (color) => `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none"><path d="M12 2C16.5 4.5 20 9.5 18.5 15C17 20 12 22 12 22C12 22 7 20 5.5 15C4 9.5 7.5 4.5 12 2Z" fill="${color}" opacity="0.9"/><path d="M12 4C13.5 8 13.5 14 12 20" stroke="#FFF8EE" stroke-opacity="0.35" stroke-width="0.9"/></svg>`,
-          // Kuntum bunga 5 kelopak kecil
           (color) => `<svg viewBox="0 0 28 28" width="100%" height="100%" fill="none"><g fill="${color}" opacity="0.88"><ellipse cx="14" cy="6.5" rx="3.8" ry="5.5"/><ellipse cx="14" cy="21.5" rx="3.8" ry="5.5"/><ellipse cx="6.5" cy="14" rx="5.5" ry="3.8"/><ellipse cx="21.5" cy="14" rx="5.5" ry="3.8"/><ellipse cx="8.8" cy="8.8" rx="3.5" ry="4.8" transform="rotate(-45 8.8 8.8)"/><ellipse cx="19.2" cy="19.2" rx="3.5" ry="4.8" transform="rotate(-45 19.2 19.2)"/></g><circle cx="14" cy="14" r="2.6" fill="#F5DFC2"/></svg>`,
-          // Kelopak lonjong lembut
           (color) => `<svg viewBox="0 0 20 24" width="100%" height="100%" fill="none"><path d="M10 1C15 5 18 12 14 19C11.5 23 8.5 23 6 19C2 12 5 5 10 1Z" fill="${color}" opacity="0.85"/></svg>`
         ];
 
         const totalParticles = window.innerWidth < 400 ? 12 : 20;
+        const fragment = document.createDocumentFragment();
 
         for (let i = 0; i < totalParticles; i++) {
           const wrapper = document.createElement('div');
@@ -2187,35 +2154,28 @@
           inner.className = 'flower-particle-inner';
 
           const size = 12 + Math.random() * 14;
-          const leftPct = Math.random() * 96;
           const fallDuration = 8 + Math.random() * 9;
           const swayDuration = 2.6 + Math.random() * 2.8;
-          const delay = -(Math.random() * fallDuration);
           const swayX = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 28);
-          const opacity = (0.48 + Math.random() * 0.38).toFixed(2);
 
-          const color = petalColors[i % petalColors.length];
-          const shapeFn = flowerShapes[i % flowerShapes.length];
-
-          wrapper.style.left = `${leftPct}%`;
+          wrapper.style.left = `${Math.random() * 96}%`;
           wrapper.style.width = `${size}px`;
           wrapper.style.height = `${size}px`;
           wrapper.style.animationDuration = `${fallDuration}s`;
-          wrapper.style.animationDelay = `${delay}s`;
-          wrapper.style.setProperty('--petal-opacity', opacity);
+          wrapper.style.animationDelay = `${-(Math.random() * fallDuration)}s`;
+          wrapper.style.setProperty('--petal-opacity', (0.48 + Math.random() * 0.38).toFixed(2));
 
           inner.style.width = '100%';
           inner.style.height = '100%';
           inner.style.animationDuration = `${swayDuration}s`;
           inner.style.setProperty('--sway-x', `${swayX}px`);
-          inner.innerHTML = shapeFn(color);
+          inner.innerHTML = flowerShapes[i % flowerShapes.length](petalColors[i % petalColors.length]);
 
           wrapper.appendChild(inner);
-          layer.appendChild(wrapper);
+          fragment.appendChild(wrapper);
         }
-      }
-
-      initFallingFlowers();
+        layer.appendChild(fragment);
+      })();
 
       /* ----------------------------------------------------------
          A. TOAST NOTIFICATION & SAFE CLIPBOARD HELPERS
@@ -2247,18 +2207,14 @@
             await navigator.clipboard.writeText(textToCopy);
             showToast(successMessage);
             return;
-          } catch (err) {
-            // Lanjut ke fallback
-          }
+          } catch (err) {}
         }
 
         try {
           const tempInput = document.createElement('textarea');
           tempInput.value = textToCopy;
           tempInput.setAttribute('readonly', '');
-          tempInput.style.position = 'fixed';
-          tempInput.style.top = '-9999px';
-          tempInput.style.opacity = '0';
+          tempInput.style.cssText = 'position:fixed;top:-9999px;opacity:0;';
           document.body.appendChild(tempInput);
           tempInput.focus();
           tempInput.select();
@@ -2279,61 +2235,45 @@
          B. REAL-TIME COUNTDOWN (MINGGU, 28 MARET 2027 PUKUL 08:00 WIB)
       ---------------------------------------------------------- */
       const weddingTargetTime = new Date('2027-03-28T08:00:00+07:00').getTime();
-      const cdDays = document.getElementById('cd-days');
-      const cdHours = document.getElementById('cd-hours');
-      const cdMinutes = document.getElementById('cd-minutes');
-      const cdSeconds = document.getElementById('cd-seconds');
-
-      const secCdDays = document.getElementById('sec-cd-days');
-      const secCdHours = document.getElementById('sec-cd-hours');
-      const secCdMinutes = document.getElementById('sec-cd-minutes');
-      const secCdSeconds = document.getElementById('sec-cd-seconds');
-
-      const coverCountdownStatus = document.getElementById('cover-countdown-status');
-      const secCountdownStatus = document.getElementById('sec-countdown-status');
-
+      const cdTargets = {
+        days: [document.getElementById('cd-days'), document.getElementById('sec-cd-days')],
+        hours: [document.getElementById('cd-hours'), document.getElementById('sec-cd-hours')],
+        minutes: [document.getElementById('cd-minutes'), document.getElementById('sec-cd-minutes')],
+        seconds: [document.getElementById('cd-seconds'), document.getElementById('sec-cd-seconds')]
+      };
+      const statusBadges = [
+        document.getElementById('cover-countdown-status'),
+        document.getElementById('sec-countdown-status')
+      ];
       let countdownIntervalId = null;
 
       function padTwo(num) {
         return String(num).padStart(2, '0');
       }
 
+      function setCountdownValue(elements, text) {
+        elements.forEach((el) => {
+          if (el) el.textContent = text;
+        });
+      }
+
       function updateWeddingCountdown() {
-        const now = Date.now();
-        const rawDiff = weddingTargetTime - now;
-        const isEventStartedOrPassed = rawDiff <= 0;
+        const rawDiff = weddingTargetTime - Date.now();
+        const isStarted = rawDiff <= 0;
         const diff = Math.max(0, rawDiff);
 
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
+        setCountdownValue(cdTargets.days, padTwo(Math.floor(diff / 86400000)));
+        setCountdownValue(cdTargets.hours, padTwo(Math.floor((diff / 3600000) % 24)));
+        setCountdownValue(cdTargets.minutes, padTwo(Math.floor((diff / 60000) % 60)));
+        setCountdownValue(cdTargets.seconds, padTwo(Math.floor((diff / 1000) % 60)));
 
-        const dStr = String(days).padStart(2, '0');
-        const hStr = padTwo(hours);
-        const mStr = padTwo(minutes);
-        const sStr = padTwo(seconds);
+        statusBadges.forEach((badge) => {
+          if (badge) badge.classList.toggle('hidden', !isStarted);
+        });
 
-        if (cdDays) cdDays.textContent = dStr;
-        if (cdHours) cdHours.textContent = hStr;
-        if (cdMinutes) cdMinutes.textContent = mStr;
-        if (cdSeconds) cdSeconds.textContent = sStr;
-
-        if (secCdDays) secCdDays.textContent = dStr;
-        if (secCdHours) secCdHours.textContent = hStr;
-        if (secCdMinutes) secCdMinutes.textContent = mStr;
-        if (secCdSeconds) secCdSeconds.textContent = sStr;
-
-        if (isEventStartedOrPassed) {
-          if (coverCountdownStatus) coverCountdownStatus.classList.remove('hidden');
-          if (secCountdownStatus) secCountdownStatus.classList.remove('hidden');
-          if (countdownIntervalId !== null) {
-            clearInterval(countdownIntervalId);
-            countdownIntervalId = null;
-          }
-        } else {
-          if (coverCountdownStatus) coverCountdownStatus.classList.add('hidden');
-          if (secCountdownStatus) secCountdownStatus.classList.add('hidden');
+        if (isStarted && countdownIntervalId !== null) {
+          clearInterval(countdownIntervalId);
+          countdownIntervalId = null;
         }
       }
 
@@ -2344,22 +2284,18 @@
          C. PEMUTAR MUSIK LATAR FULL (MP3)
       ---------------------------------------------------------- */
       const bgMusic = document.getElementById('bg-music') || new Audio('./lagu.mp3');
-      bgMusic.loop = true;
       bgMusic.volume = 0.8;
 
       let wasPlayingBeforeHide = false;
+      let isMusicManuallyPaused = false;
       const btnAudioToggle = document.getElementById('btn-audio-toggle');
       const audioIcon = document.getElementById('audio-icon');
 
       function updateAudioIconUI(playing) {
         if (!audioIcon) return;
-        if (playing) {
-          audioIcon.classList.add('spin-disc', 'fa-compact-disc');
-          audioIcon.classList.remove('fa-volume-xmark');
-        } else {
-          audioIcon.classList.remove('spin-disc', 'fa-compact-disc');
-          audioIcon.classList.add('fa-volume-xmark');
-        }
+        audioIcon.classList.toggle('spin-disc', playing);
+        audioIcon.classList.toggle('fa-compact-disc', playing);
+        audioIcon.classList.toggle('fa-volume-xmark', !playing);
       }
 
       function startAmbientMusic(showNotification = false, notifyOnError = false) {
@@ -2372,6 +2308,7 @@
           if (playPromise !== undefined) {
             playPromise
               .then(() => {
+                isMusicManuallyPaused = false;
                 updateAudioIconUI(true);
                 if (showNotification) {
                   showToast('Memutar Musik Undangan', 'fa-solid fa-music');
@@ -2389,7 +2326,8 @@
         }
       }
 
-      function stopAmbientMusic() {
+      function stopAmbientMusic(manual = false) {
+        if (manual) isMusicManuallyPaused = true;
         bgMusic.pause();
         updateAudioIconUI(false);
       }
@@ -2397,7 +2335,7 @@
       if (btnAudioToggle) {
         btnAudioToggle.addEventListener('click', () => {
           if (!bgMusic.paused) {
-            stopAmbientMusic();
+            stopAmbientMusic(true);
             showToast('Musik dijeda.', 'fa-solid fa-circle-pause');
           } else {
             startAmbientMusic(true, true);
@@ -2411,14 +2349,14 @@
             wasPlayingBeforeHide = true;
             bgMusic.pause();
           }
-        } else if (wasPlayingBeforeHide) {
+        } else if (wasPlayingBeforeHide && !isMusicManuallyPaused) {
           wasPlayingBeforeHide = false;
           startAmbientMusic(false, false);
         }
       });
 
       /* ----------------------------------------------------------
-         D. SAMPUL OPEN / REOPEN, SCROLL REVEAL & SECTION TRANSITIONS
+         D. SAMPUL OPEN / REOPEN, SCROLL MORPH 3D & NAVIGASI SEKSI
       ---------------------------------------------------------- */
       const coverOverlay = document.getElementById('cover-overlay');
       const btnOpenInvitation = document.getElementById('btn-open-invitation');
@@ -2428,36 +2366,12 @@
       const veilSectionLabel = document.getElementById('veil-section-label');
       const navSectionTriggers = document.querySelectorAll('.nav-section-trigger');
 
-      /* --- ENGINE TRANSISI POWERPOINT MORPH (2 ARAH: NAIK & TURUN) --- */
-      const mainInvitationEl = document.getElementById('main-invitation');
-
-      // 1. Buat otomatis Progress Bar & Latar Aura Cat Air di dalam frame utama
-      let scrollProgressBar = document.getElementById('scroll-progress-bar');
-      if (!scrollProgressBar && mainInvitationEl) {
-        scrollProgressBar = document.createElement('div');
-        scrollProgressBar.id = 'scroll-progress-bar';
-        scrollProgressBar.className = 'hidden';
-        scrollProgressBar.setAttribute('aria-hidden', 'true');
-        scrollProgressBar.innerHTML = '<div id="scroll-progress-fill"></div>';
-        mainInvitationEl.prepend(scrollProgressBar);
-      }
+      const scrollProgressBar = document.getElementById('scroll-progress-bar');
       const scrollProgressFill = document.getElementById('scroll-progress-fill');
+      const auraOrbMaroon = document.querySelector('#morph-bg-aura .morph-aura-maroon');
+      const auraOrbGold = document.querySelector('#morph-bg-aura .morph-aura-gold');
 
-      let morphAura = document.getElementById('morph-bg-aura');
-      if (!morphAura && mainInvitationEl) {
-        morphAura = document.createElement('div');
-        morphAura.id = 'morph-bg-aura';
-        morphAura.setAttribute('aria-hidden', 'true');
-        morphAura.innerHTML = `
-          <div class="morph-aura-orb morph-aura-maroon"></div>
-          <div class="morph-aura-orb morph-aura-gold"></div>
-        `;
-        mainInvitationEl.prepend(morphAura);
-      }
-      const auraOrbMaroon = morphAura ? morphAura.querySelector('.morph-aura-maroon') : null;
-      const auraOrbGold = morphAura ? morphAura.querySelector('.morph-aura-gold') : null;
-
-      // 2. Daftarkan Panggung Kartu 3D untuk Setiap Seksi
+      // 1. Daftarkan Panggung Kartu 3D untuk Setiap Seksi
       const stagePairs = [];
       [
         ['#sec-dalil', '.section-card'],
@@ -2470,16 +2384,14 @@
         const card = wrap ? wrap.querySelector(cardSel) : null;
         if (wrap && card) {
           wrap.classList.add('morph-stage-wrap');
-          card.classList.remove('reveal');
           card.classList.add('morph-stage-card');
           stagePairs.push({ wrap, card });
         }
       });
 
-      // 3. Daftarkan Koreografi Objek di Dalam Kartu (Seperti Objek Slide PPT Morph)
+      // 2. Daftarkan Koreografi Objek di Dalam Kartu
       function assignMorph(selector, type, staggerStepMs = 0, baseDelayMs = 0) {
         document.querySelectorAll(selector).forEach((el, idx) => {
-          el.classList.remove('reveal');
           el.setAttribute('data-morph', type);
           const delay = baseDelayMs + idx * staggerStepMs;
           if (delay > 0) {
@@ -2488,7 +2400,7 @@
         });
       }
 
-      // Header Pembuka (#sec-home) agar langsung beranimasi Morph saat undangan dibuka
+      // Header Pembuka (#sec-home)
       assignMorph('#sec-home > div', 'badge-pop', 0, 40);
       assignMorph('#sec-home > p:first-of-type', 'card-zoom', 0, 100);
       assignMorph('#sec-home > h2', 'title-expand', 0, 160);
@@ -2499,7 +2411,7 @@
       assignMorph('#sec-dalil .section-card > div:not([aria-hidden="true"])', 'card-zoom', 95, 180);
       assignMorph('#sec-dalil span.rounded-full', 'badge-pop', 0, 240);
 
-      // Seksi B: Profil Kedua Mempelai (Wanita dari kiri, &, Pria dari kanan, bingkai foto)
+      // Seksi B: Profil Kedua Mempelai
       const coupleCols = document.querySelectorAll('#sec-mempelai .section-card > .flex.flex-col.items-center');
       if (coupleCols[0]) coupleCols[0].setAttribute('data-morph', 'slide-left');
       if (coupleCols[1]) coupleCols[1].setAttribute('data-morph', 'slide-right');
@@ -2507,14 +2419,14 @@
       assignMorph('#sec-mempelai .my-7', 'badge-pop', 0, 90);
       assignMorph('#sec-mempelai h3', 'title-expand', 0, 130);
 
-      // Seksi C: Rangkaian Acara, Ikon Masjid, 4 Kotak Countdown 3D, & Bingkai Peta
+      // Seksi C: Rangkaian Acara, Countdown 3D, & Bingkai Peta
       assignMorph('#sec-acara h3.font-script', 'title-expand');
       assignMorph('#sec-acara .bg-gradient-to-b', 'card-zoom', 0, 50);
       assignMorph('#sec-acara .w-12.h-12', 'badge-pop', 0, 110);
       assignMorph('#sec-acara .grid-cols-4 > div', 'tile-flip', 75);
       assignMorph('#btn-google-calendar, #sec-acara .rounded-2xl.overflow-hidden', 'card-zoom', 85);
 
-      // Seksi D: Reservasi, 3 Kotak Statistik 3D, & Form
+      // Seksi D: Reservasi, Statistik 3D, & Form
       assignMorph('#sec-rsvp h3.font-script', 'title-expand');
       assignMorph('#sec-rsvp .grid-cols-3 > div', 'tile-flip', 85);
       assignMorph('#rsvp-form', 'card-zoom', 0, 75);
@@ -2524,9 +2436,10 @@
       assignMorph('footer .grid-cols-2 > div:first-child', 'slide-left', 0, 80);
       assignMorph('footer .grid-cols-2 > div:last-child', 'slide-right', 0, 140);
 
-      // Observer 2 Arah: Tahan animasi saat sampul masih tertutup; mekar saat masuk layar & reset arah saat keluar
+      // 3. Observer 2 Arah (Naik & Turun)
       const morphItems = document.querySelectorAll('[data-morph]');
       let isCoverOpening = false;
+      let openingPlayTimer = null;
       let openingCleanupTimer = null;
 
       if ('IntersectionObserver' in window) {
@@ -2543,11 +2456,7 @@
                 el.classList.add('morph-in');
               } else {
                 el.classList.remove('morph-in');
-                if (entry.boundingClientRect.top < 0) {
-                  el.classList.add('morph-above');
-                } else {
-                  el.classList.remove('morph-above');
-                }
+                el.classList.toggle('morph-above', entry.boundingClientRect.top < 0);
               }
             });
           },
@@ -2558,12 +2467,16 @@
         morphItems.forEach((el) => el.classList.add('morph-in'));
       }
 
-      // 4. Loop Interpolasi 3D Real-Time Mengikuti Posisi Scroll (60fps Naik & Turun)
+      // 4. Loop Interpolasi 3D Real-Time Mengikuti Posisi Scroll (60fps)
       const heroHeaderEl = document.getElementById('sec-home');
       let morphTicking = false;
 
       function clearOpeningMorphClasses() {
         isCoverOpening = false;
+        if (openingPlayTimer) {
+          clearTimeout(openingPlayTimer);
+          openingPlayTimer = null;
+        }
         if (openingCleanupTimer) {
           clearTimeout(openingCleanupTimer);
           openingCleanupTimer = null;
@@ -2584,12 +2497,10 @@
           scrollProgressFill.style.width = `${(scrollRatio * 100).toFixed(1)}%`;
         }
 
-        // Jika tamu langsung mulai scroll saat animasi pembuka berjalan, lepaskan lock pembuka
         if (isCoverOpening && scrollTop > 12) {
           clearOpeningMorphClasses();
         }
 
-        // Geser lembut pendar latar cat air
         if (auraOrbMaroon && auraOrbGold) {
           const waveX = Math.sin(scrollRatio * Math.PI * 3) * 95;
           const waveY = Math.cos(scrollRatio * Math.PI * 2) * 45;
@@ -2598,19 +2509,14 @@
           auraOrbGold.style.transform = `translate3d(${(-waveX * 0.9).toFixed(1)}px, ${(-waveY).toFixed(1)}px, 0) scale(${scaleOrb})`;
         }
 
-        // Efek Morph Parallax pada Header Paling Atas
         if (heroHeaderEl && scrollTop < vh) {
           const heroT = Math.min(1, Math.max(0, scrollTop / 250));
-          const heroScale = 1 - heroT * 0.11;
-          const heroY = heroT * 24;
-          const heroOp = 1 - heroT * 0.74;
           heroHeaderEl.style.transform = heroT > 0.005
-            ? `translate3d(0, ${heroY.toFixed(1)}px, 0) scale(${heroScale.toFixed(3)})`
+            ? `translate3d(0, ${(heroT * 24).toFixed(1)}px, 0) scale(${(1 - heroT * 0.11).toFixed(3)})`
             : '';
-          heroHeaderEl.style.opacity = heroOp.toFixed(3);
+          heroHeaderEl.style.opacity = (1 - heroT * 0.74).toFixed(3);
         }
 
-        // Efek 3D Card & Shape Morphing Berkelanjutan untuk Setiap Seksi
         const bottomBoost = Math.max(0, (scrollTop - (maxScroll - 115)) / 115);
 
         stagePairs.forEach(({ wrap, card }) => {
@@ -2637,29 +2543,17 @@
 
           if (enterT < 0.999) {
             const e = 1 - Math.pow(1 - enterT, 2.6);
-            const scale = 0.83 + 0.17 * e;
-            const rotX = (1 - e) * 16;
-            const transY = (1 - e) * 46;
-            const opacity = 0.2 + 0.8 * e;
-            const radius = 52 - 28 * e;
-
             card.style.transformOrigin = '50% 12%';
-            card.style.transform = `translate3d(0, ${transY.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(2)}deg)`;
-            card.style.opacity = opacity.toFixed(3);
-            card.style.borderRadius = `${radius.toFixed(1)}px`;
+            card.style.transform = `translate3d(0, ${((1 - e) * 46).toFixed(1)}px, 0) scale(${(0.83 + 0.17 * e).toFixed(3)}) rotateX(${((1 - e) * 16).toFixed(2)}deg)`;
+            card.style.opacity = (0.2 + 0.8 * e).toFixed(3);
+            card.style.borderRadius = `${(52 - 28 * e).toFixed(1)}px`;
             card.classList.toggle('card-in-spotlight', e > 0.72);
           } else if (exitT > 0.001) {
             const e = Math.pow(exitT, 1.7);
-            const scale = 1 - 0.14 * e;
-            const rotX = -14 * e;
-            const transY = -30 * e;
-            const opacity = 1 - 0.78 * e;
-            const radius = 24 + 24 * e;
-
             card.style.transformOrigin = '50% 88%';
-            card.style.transform = `translate3d(0, ${transY.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(2)}deg)`;
-            card.style.opacity = opacity.toFixed(3);
-            card.style.borderRadius = `${radius.toFixed(1)}px`;
+            card.style.transform = `translate3d(0, ${(-30 * e).toFixed(1)}px, 0) scale(${(1 - 0.14 * e).toFixed(3)}) rotateX(${(-14 * e).toFixed(2)}deg)`;
+            card.style.opacity = (1 - 0.78 * e).toFixed(3);
+            card.style.borderRadius = `${(24 + 24 * e).toFixed(1)}px`;
             card.classList.toggle('card-in-spotlight', e < 0.28);
           } else {
             card.style.transform = '';
@@ -2683,11 +2577,7 @@
 
       function setActiveNavById(sectionId) {
         navSectionTriggers.forEach((link) => {
-          if (link.getAttribute('data-nav-target') === sectionId) {
-            link.classList.add('nav-item-active');
-          } else {
-            link.classList.remove('nav-item-active');
-          }
+          link.classList.toggle('nav-item-active', link.getAttribute('data-nav-target') === sectionId);
         });
       }
 
@@ -2695,9 +2585,7 @@
         const navObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                setActiveNavById(entry.target.id);
-              }
+              if (entry.isIntersecting) setActiveNavById(entry.target.id);
             });
           },
           { rootMargin: '-30% 0px -50% 0px', threshold: 0.05 }
@@ -2708,6 +2596,7 @@
         });
       }
 
+      let navScrollTimer = null;
       let transitionTimer = null;
       navSectionTriggers.forEach((link) => {
         link.addEventListener('click', (e) => {
@@ -2723,11 +2612,11 @@
           if (veilSectionLabel) veilSectionLabel.textContent = labelText;
           if (sectionTransitionVeil) sectionTransitionVeil.classList.add('active');
 
+          if (navScrollTimer) clearTimeout(navScrollTimer);
           if (transitionTimer) clearTimeout(transitionTimer);
 
-          setTimeout(() => {
-            const yOffset = -14;
-            const targetY = targetSection.getBoundingClientRect().top + window.scrollY + yOffset;
+          navScrollTimer = setTimeout(() => {
+            const targetY = targetSection.getBoundingClientRect().top + window.scrollY - 14;
             window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
 
             const card = targetSection.querySelector('.section-card');
@@ -2746,16 +2635,16 @@
       });
 
       function triggerTopOpeningMorph() {
+        clearOpeningMorphClasses();
         const vh = window.innerHeight || document.documentElement.clientHeight;
         const firstCard = stagePairs[0] ? stagePairs[0].card : null;
         isCoverOpening = true;
 
-        // Siapkan posisi awal kartu pertama & objek teratas sebelum sampul selesai terangkat
         if (firstCard) {
           firstCard.style.transform = '';
           firstCard.style.opacity = '';
           firstCard.style.borderRadius = '';
-          firstCard.classList.remove('card-in-spotlight', 'morph-open-play');
+          firstCard.classList.remove('card-in-spotlight');
           firstCard.classList.add('morph-open-prep');
         }
 
@@ -2768,9 +2657,9 @@
           }
         });
 
-        // Paksa reflow lalu jalankan Morph tepat saat tirai sampul mulai terbuka
         if (firstCard) void firstCard.offsetWidth;
-        setTimeout(() => {
+        openingPlayTimer = setTimeout(() => {
+          openingPlayTimer = null;
           if (firstCard) {
             firstCard.classList.remove('morph-open-prep');
             firstCard.classList.add('morph-open-play', 'card-in-spotlight');
@@ -2778,7 +2667,6 @@
           visibleTopItems.forEach((el) => el.classList.add('morph-in'));
         }, 210);
 
-        if (openingCleanupTimer) clearTimeout(openingCleanupTimer);
         openingCleanupTimer = setTimeout(() => {
           clearOpeningMorphClasses();
           requestMorphTick();
@@ -2792,7 +2680,9 @@
         if (btnAudioToggle) btnAudioToggle.classList.remove('hidden');
         if (scrollProgressBar) scrollProgressBar.classList.remove('hidden');
         triggerTopOpeningMorph();
-        startAmbientMusic(true, false);
+        if (!isMusicManuallyPaused) {
+          startAmbientMusic(true, false);
+        }
       }
 
       if (btnOpenInvitation) {
@@ -2817,15 +2707,14 @@
           requestMorphTick();
         });
       }
-      
+
       /* ----------------------------------------------------------
          E. GOOGLE MAPS COPY HELPER
       ---------------------------------------------------------- */
-      const officialMapsUrl = 'https://maps.app.goo.gl/FM37dH5DzhpSteFF9';
       const btnCopyMaps = document.getElementById('btn-copy-maps');
       if (btnCopyMaps) {
         btnCopyMaps.addEventListener('click', () => {
-          copyTextSafe(officialMapsUrl, 'Link lokasi Masjid Al-Khalid berhasil disalin!');
+          copyTextSafe('https://maps.app.goo.gl/FM37dH5DzhpSteFF9', 'Link lokasi Masjid Al-Khalid berhasil disalin!');
         });
       }
 
@@ -2838,11 +2727,7 @@
 
       if (inputAttendance && guestCountWrapper) {
         inputAttendance.addEventListener('change', () => {
-          if (inputAttendance.value === 'Berhalangan') {
-            guestCountWrapper.classList.add('hidden');
-          } else {
-            guestCountWrapper.classList.remove('hidden');
-          }
+          guestCountWrapper.classList.toggle('hidden', inputAttendance.value === 'Berhalangan');
         });
       }
 
@@ -2873,10 +2758,27 @@
 
       const activeRuntimeScriptUrl = (window.GOOGLE_SCRIPT_URL || '').trim();
       const CACHED_WISHES_KEY = 'hn_cached_wishes_v1';
+      const DELETED_STORAGE_KEY = 'hn_deleted_wishes_v1';
+      const MY_WISHES_KEY = 'hn_my_own_wishes_v1';
+
       let currentRenderedWishes = [];
-      let fallbackWishes = [];
       let sheetPollTimer = null;
       let pendingDeleteWish = null;
+
+      function readStorageArray(key) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeStorageJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
 
       function parseTimestamp(val) {
         if (!val) return 0;
@@ -2899,27 +2801,13 @@
         };
       }
 
-      try {
-        const cached = JSON.parse(localStorage.getItem(CACHED_WISHES_KEY) || '[]');
-        if (Array.isArray(cached)) {
-          fallbackWishes = cached.map(normalizeWishItem).filter(Boolean);
-        }
-      } catch (e) {}
+      let fallbackWishes = readStorageArray(CACHED_WISHES_KEY).map(normalizeWishItem).filter(Boolean);
+      const deletedWishKeys = new Set(readStorageArray(DELETED_STORAGE_KEY));
+      const myOwnWishSignatures = new Set(readStorageArray(MY_WISHES_KEY));
 
       function saveCachedWishes(list) {
-        try {
-          localStorage.setItem(CACHED_WISHES_KEY, JSON.stringify(list.slice(0, 200)));
-        } catch (e) {}
+        writeStorageJson(CACHED_WISHES_KEY, list.slice(0, 200));
       }
-
-      const DELETED_STORAGE_KEY = 'hn_deleted_wishes_v1';
-      const deletedWishKeys = new Set();
-      try {
-        const savedDeleted = JSON.parse(localStorage.getItem(DELETED_STORAGE_KEY) || '[]');
-        if (Array.isArray(savedDeleted)) {
-          savedDeleted.forEach((k) => deletedWishKeys.add(k));
-        }
-      } catch (e) {}
 
       function getWishKey(item) {
         if (!item) return '';
@@ -2933,26 +2821,8 @@
         const key = getWishKey(item);
         if (!key) return;
         deletedWishKeys.add(key);
-        try {
-          localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify([...deletedWishKeys]));
-        } catch (e) {}
+        writeStorageJson(DELETED_STORAGE_KEY, [...deletedWishKeys]);
       }
-
-      // --- PROTEKSI HAPUS: TAMU SENDIRI & PIN ADMIN ---
-      const ADMIN_PIN = '280327';
-      let isAdminUnlocked = false;
-      try {
-        isAdminUnlocked = sessionStorage.getItem('hn_admin_unlocked') === '1';
-      } catch (e) {}
-
-      const MY_WISHES_KEY = 'hn_my_own_wishes_v1';
-      const myOwnWishSignatures = new Set();
-      try {
-        const savedMine = JSON.parse(localStorage.getItem(MY_WISHES_KEY) || '[]');
-        if (Array.isArray(savedMine)) {
-          savedMine.forEach((sig) => myOwnWishSignatures.add(sig));
-        }
-      } catch (e) {}
 
       function getWishSignature(item) {
         if (!item) return '';
@@ -2965,10 +2835,15 @@
         const sig = getWishSignature(item);
         if (!sig) return;
         myOwnWishSignatures.add(sig);
-        try {
-          localStorage.setItem(MY_WISHES_KEY, JSON.stringify([...myOwnWishSignatures]));
-        } catch (e) {}
+        writeStorageJson(MY_WISHES_KEY, [...myOwnWishSignatures]);
       }
+
+      // --- PROTEKSI HAPUS: TAMU SENDIRI & PIN ADMIN ---
+      const ADMIN_PIN = '280327';
+      let isAdminUnlocked = false;
+      try {
+        isAdminUnlocked = sessionStorage.getItem('hn_admin_unlocked') === '1';
+      } catch (e) {}
 
       const btnToggleAdmin = document.getElementById('btn-toggle-admin');
       const iconAdminLock = document.getElementById('icon-admin-lock');
@@ -2977,8 +2852,9 @@
       const btnVerifyPin = document.getElementById('btn-verify-pin');
 
       function updateAdminLockUI() {
-        if (!iconAdminLock) return;
-        iconAdminLock.className = isAdminUnlocked ? 'fa-solid fa-lock-open' : 'fa-solid fa-lock';
+        if (iconAdminLock) {
+          iconAdminLock.className = isAdminUnlocked ? 'fa-solid fa-lock-open' : 'fa-solid fa-lock';
+        }
       }
       updateAdminLockUI();
 
@@ -3047,11 +2923,23 @@
           .replace(/'/g, '&#039;');
       }
 
+      function getInitials(rawName) {
+        const letters = String(rawName || '')
+          .split(/\s+/)
+          .map((word) => (word.match(/[A-Za-z0-9]/) || [''])[0].toUpperCase())
+          .filter(Boolean)
+          .slice(0, 2)
+          .join('');
+        return letters || 'T';
+      }
+
       function renderWishes(list) {
         if (!wishesContainer) return;
-        const normalized = (Array.isArray(list) ? list : []).map(normalizeWishItem).filter(Boolean);
-        const visibleList = normalized.filter((item) => !deletedWishKeys.has(getWishKey(item)));
-        const sorted = [...visibleList].sort((a, b) => parseTimestamp(b.createdAt) - parseTimestamp(a.createdAt));
+        const sorted = (Array.isArray(list) ? list : [])
+          .map(normalizeWishItem)
+          .filter((item) => item && !deletedWishKeys.has(getWishKey(item)))
+          .sort((a, b) => parseTimestamp(b.createdAt) - parseTimestamp(a.createdAt));
+
         currentRenderedWishes = sorted;
 
         let countHadir = 0;
@@ -3080,17 +2968,13 @@
 
         wishesContainer.innerHTML = sorted
           .map((item, idx) => {
-            const safeName = escapeHtml(item.name || 'Tamu Undangan');
+            const rawName = item.name || 'Tamu Undangan';
+            const safeName = escapeHtml(rawName);
             const safeMsg = escapeHtml(item.message || '');
             const safePax = item.pax && item.pax !== '-' && item.attendance !== 'Berhalangan'
               ? ` • ${escapeHtml(item.pax)}`
               : '';
-            const initials = safeName
-              .split(' ')
-              .filter(Boolean)
-              .slice(0, 2)
-              .map((w) => w[0].toUpperCase())
-              .join('') || 'T';
+            const initials = getInitials(rawName);
 
             let badgeStyle = 'bg-maroon-50 text-maroon-700 border-maroon-200';
             let badgeIcon = 'fa-circle-check';
@@ -3163,11 +3047,8 @@
         wishesContainer.addEventListener('click', (e) => {
           const delBtn = e.target.closest('.btn-delete-wish');
           if (!delBtn) return;
-          const idx = Number(delBtn.getAttribute('data-delete-idx'));
-          const targetItem = currentRenderedWishes[idx];
-          if (targetItem) {
-            openDeleteModal(targetItem);
-          }
+          const targetItem = currentRenderedWishes[Number(delBtn.getAttribute('data-delete-idx'))];
+          if (targetItem) openDeleteModal(targetItem);
         });
       }
 
@@ -3313,6 +3194,7 @@
           };
 
           markWishAsMine(newEntry);
+          let syncedToSheet = false;
 
           try {
             if (activeRuntimeScriptUrl) {
@@ -3322,26 +3204,29 @@
                 body: JSON.stringify(newEntry),
                 redirect: 'follow'
               });
-              fallbackWishes.unshift({ id: 'sheet-' + newEntry.createdAt, ...newEntry });
-              saveCachedWishes(fallbackWishes);
-              renderWishes(fallbackWishes);
+              syncedToSheet = true;
+            }
+          } catch (err) {
+            syncedToSheet = false;
+          } finally {
+            const idPrefix = syncedToSheet ? 'sheet-' : 'local-';
+            fallbackWishes.unshift({ id: idPrefix + newEntry.createdAt, ...newEntry });
+            saveCachedWishes(fallbackWishes);
+            renderWishes(fallbackWishes);
+
+            if (syncedToSheet) {
               setTimeout(() => {
                 fetchGoogleSheetWishes(activeRuntimeScriptUrl, false).catch(() => {});
               }, 1000);
-            } else {
-              fallbackWishes.unshift({ id: 'local-' + newEntry.createdAt, ...newEntry });
-              saveCachedWishes(fallbackWishes);
-              renderWishes(fallbackWishes);
             }
 
             if (inputMessage) inputMessage.value = '';
-            showToast("Terima kasih! Konfirmasi & do'a restu Anda telah tersimpan.");
-          } catch (err) {
-            fallbackWishes.unshift({ id: 'local-' + newEntry.createdAt, ...newEntry });
-            saveCachedWishes(fallbackWishes);
-            renderWishes(fallbackWishes);
-            showToast("Do'a restu Anda berhasil ditambahkan!");
-          } finally {
+            showToast(
+              syncedToSheet || !activeRuntimeScriptUrl
+                ? "Terima kasih! Konfirmasi & do'a restu Anda telah tersimpan."
+                : "Do'a restu Anda berhasil ditambahkan!"
+            );
+
             if (btnSubmitRsvp) {
               btnSubmitRsvp.disabled = false;
               btnSubmitRsvp.innerHTML = `<i class="fa-regular fa-paper-plane"></i><span>Kirim Konfirmasi &amp; Do'a</span>`;
