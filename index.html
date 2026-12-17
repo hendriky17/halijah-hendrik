@@ -7,7 +7,7 @@
 
   <!-- Warna Bilah Browser Mobile & Favicon Inisial H&H -->
   <meta name="theme-color" content="#5E0F1D" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235E0F1D'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23FAF3E8' font-family='Georgia,serif' font-size='22' font-style='italic'%3EH%26H%3C/text%3E%3C/svg%3E" />
 
   <!-- Meta Preview WhatsApp & Sosial Media -->
   <meta name="description" content="Minggu, 28 Maret 2027 — Masjid Al-Khalid Semampir, Kota Kediri" />
@@ -76,6 +76,16 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
     body {
       background: radial-gradient(circle at center, #EADAC5 0%, #DCC4A8 100%);
       color: #3A1118;
@@ -95,6 +105,12 @@
       position: relative;
       box-shadow: 0 20px 60px rgba(69, 10, 20, 0.22);
       overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .invitation-frame::-webkit-scrollbar {
+      display: none;
     }
 
     /* Cover Overlay Lock & Transition */
@@ -116,9 +132,15 @@
       transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.9s ease;
       overflow-x: hidden;
       overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    #cover-overlay::-webkit-scrollbar {
+      display: none;
     }
 
     #cover-overlay.opened {
